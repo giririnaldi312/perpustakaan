@@ -1,0 +1,180 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css");
+
+/* Variabel tetap dipertahankan */
+:root {
+  --main-color: #7c00fe;
+  --main-gradient: linear-gradient(to right, #c266ff, #7c00fe);
+  --text-color: #333;
+  --white-bg: #fff;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+.container-dasbhoard {
+  @extend .d-flex, .flex-column, .justify-content-center;
+  margin: 4rem 1.2rem 1rem 1.2rem !important;
+}
+
+/* Box wrapper pakai grid bootstrap */
+.container-dasbhoard .box-wrapper {
+  @extend .row;
+  gap: 0.7rem !important;
+}
+
+.container-dasbhoard .box-wrapper > * {
+  @extend .col-12, .col-sm-6, .col-md-3; /* agar responsif */
+}
+
+.container-dasbhoard .title {
+  @extend .d-flex, .align-items-center, .gap-2;
+  margin: 1.1rem 0 !important;
+}
+
+.title h1 {
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--text-color);
+}
+
+.title i {
+  background: var(--main-gradient);
+  color: var(--white-bg);
+  border-radius: 10px;
+  padding: 0.6rem;
+  box-shadow: 3px 3px 5px var(--white-bg);
+  font-size: 1.1rem;
+}
+
+/* Box utama */
+.container-dasbhoard .box {
+  @extend .d-flex, .flex-column, .align-items-start, .position-relative;
+  padding: 1.5rem 1.3rem !important;
+  border-radius: 5px;
+  height: 9rem;
+  box-shadow: 1px 1px 2px gray;
+  overflow: hidden;
+}
+
+.container-dasbhoard .box::before,
+.container-dasbhoard .box::after {
+  content: "";
+  position: absolute;
+  width: 7rem;
+  height: 7rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.container-dasbhoard .box::before {
+  bottom: -2.3rem;
+  right: -1rem;
+}
+
+.container-dasbhoard .box::after {
+  top: -0.6rem;
+  right: -4rem;
+}
+
+.container-dasbhoard .box p:first-child {
+  font-size: 0.9rem;
+  color: #fff;
+  text-shadow: 0 0 2px #000;
+}
+
+.container-dasbhoard .box p:nth-child(2) {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  color: #fff;
+  text-shadow: 0 0 2px #000;
+}
+
+/* Info bawah */
+.box .info {
+  @extend .position-absolute, .d-flex, .justify-content-center, .align-items-center, .text-center;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 8px;
+  padding: 3px 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  width: 100%;
+  color: #fff;
+  font-size: 0.9em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.container-dasbhoard .box p i,
+.container-dasbhoard .box .info i {
+  margin-right: 2px;
+  color: #fff;
+}
+
+/* Warna box */
+.container-dasbhoard .box.redd {
+  background: linear-gradient(to top, #ffbb95, #fd8d97);
+}
+.container-dasbhoard .box.bluee {
+  background: linear-gradient(to top, #89C6F7, #3296E6);
+}
+.container-dasbhoard .box.greenn {
+  background: linear-gradient(to top, #7ED8CF, #31D2BA);
+}
+.container-dasbhoard .box.yelloww {
+  background: linear-gradient(to top, #f0d969, #ffbe44);
+}
+
+/* ---------------- DAFTAR BUKU ---------------- */
+.daftar-buku {
+  margin: 2rem 1.5rem 5rem 1.5rem !important;
+  @extend .row, .g-3, .justify-content-center;
+}
+
+.daftar-buku .card {
+  width: 100%;
+  background-color: var(--white-bg);
+  padding: 1rem 0 0 0;
+  border-radius: 10px;
+  text-align: center;
+  @extend .shadow-sm;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--text-color);
+}
+
+.card p {
+  margin: 1rem;
+  color: var(--text-color);
+}
+
+.card .card-btn {
+  margin-top: 1.5rem;
+  border-top: 1px solid gray;
+  @extend .d-flex, .justify-content-center, .align-items-center, .gap-2, .pt-3, .pb-3;
+}
+
+.card-btn button {
+  color: #fff;
+  padding: 10px 15px;
+  background: var(--main-gradient);
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  @extend .border-0;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  @extend .text-center, .position-absolute, .bottom-0, .start-0, .end-0;
+  padding: 1rem;
+  color: gray;
+  font-size: 0.8rem;
+  user-select: none;
+  cursor: not-allowed;
+}
